@@ -3,6 +3,8 @@ ev3devkit (0.6.1) trixie; urgency=medium
   * Widget: move the focus to the nearest widget in the direction of the key.
     On the on-screen keyboard, up from some keys skipped the row of buttons
     that select the character set.
+  * Container: do not release a removed widget twice. In current Vala,
+    List.remove () releases the element itself.
 
  -- Project516 <138796702+Project516@users.noreply.github.com>  Tue, 22 Dec 2026 01:50:02 -0000
 
