@@ -17,4 +17,4 @@ override_dh_gencontrol:
 	dh_gencontrol -- -Vgrx-so-version=$(GRX_SO_VERSION)
 
 override_dh_auto_configure:
-	dh_auto_configure -- -DENABLE_INTROSPECTION=OFF -DEV3DEVKIT_BUILD_DEMO=OFF
+	dh_auto_configure -- -DEV3DEVKIT_BUILD_DEMO=OFF
