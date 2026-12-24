@@ -26,6 +26,15 @@ Description: Programming toolkit for ev3dev
  It is written in vala, but since it uses GObjects, it can be used with many
  languages via GObjectIntrospection.
 
+Package: gir1.2-ev3devkit-0.5
+Section: introspection
+Architecture: any
+Depends: ${misc:Depends}, gir1.2-glib-2.0, gir1.2-gudev-1.0,
+    libev3devkit-0.5-0 (= ${binary:Version}),
+    libgrx-3.0-${grx-so-version} (>= 3.1.1+ev3dev1)
+Description: Programming toolkit for ev3dev
+ This package contains the GObject Introspection data for ev3devKit.
+
 Package: ev3devkit-data
 Architecture: all
 Depends: ${misc:Depends}
@@ -35,7 +44,7 @@ Description: Programming toolkit for ev3dev
 Package: libev3devkit-dev
 Architecture: any
 Section: libdevel
-Depends: ${misc:Depends}, libev3devkit-0.5-0 (= ${binary:Version}),
-         libgrx-3.0-dev
+Depends: ${misc:Depends}, gir1.2-ev3devkit-0.5 (= ${binary:Version}),
+         libev3devkit-0.5-0 (= ${binary:Version}), libgrx-3.0-dev
 Description: Programming toolkit for ev3dev
  This package contains the development files for ev3devKit.

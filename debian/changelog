@@ -1,3 +1,9 @@
+ev3devkit (0.6.2) trixie; urgency=medium
+
+  * Build the GObject introspection data again.
+
+ -- Project516 <138796702+Project516@users.noreply.github.com>  Thu, 24 Dec 2026 01:00:00 +0000
+
 ev3devkit (0.6.1) trixie; urgency=medium
 
   * Widget: move the focus to the nearest widget in the direction of the key.
