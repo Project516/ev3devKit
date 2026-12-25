@@ -32,6 +32,8 @@ using Grx;
  * the top-level Container and are displayed to the user using a {@link Screen}
  * that represents a physical screen.
  */
+[CCode (gir_namespace = "Ev3devKit", gir_version = "0.5")]
+[GIR (name = "")]
 namespace Ev3devKit.Ui {
     /**
      * Used by {@link Widget.do_recursive_parent} and {@link Widget.do_recursive_children}
@@ -452,12 +454,20 @@ namespace Ev3devKit.Ui {
          */
         protected Widget () {
         }
-/*
+
         ~Widget () {
-            debug ("Finalized %s widget %p", get_type ().name (), this);
-            debug ("Widget count %d", --widget_count);
+            // The other widgets can outlive this one, so make sure that they
+            // don't try to notify us after we are gone.
+            if (_next_focus_widget_up != null)
+                _next_focus_widget_up.weak_unref (remove_next_focus_widget_up);
+            if (_next_focus_widget_down != null)
+                _next_focus_widget_down.weak_unref (remove_next_focus_widget_down);
+            if (_next_focus_widget_left != null)
+                _next_focus_widget_left.weak_unref (remove_next_focus_widget_left);
+            if (_next_focus_widget_right != null)
+                _next_focus_widget_right.weak_unref (remove_next_focus_widget_right);
         }
-*/
+
         /* layout functions */
 
         /**
@@ -620,10 +630,8 @@ namespace Ev3devKit.Ui {
                 return;
             }
             // if next focus was not specified, make an educated guess by
-            // comparing the distance to other widgets in the focus direction.
-            // The distance across the focus direction only decides between
-            // widgets that are equally far away. Otherwise a wide widget, which
-            // has no distance across, wins over a closer one. Widgets
+            // comparing the distance in the focus direction. The distance across
+            // it only decides between widgets that are equally far away. Widgets
             // that are inline with each other are preferred. By "inline" we
             // mean that if the currently focused widget were expanded
             // infinitely either vertically or horizontally depending on the
@@ -638,8 +646,7 @@ namespace Ev3devKit.Ui {
             // are using uint.MAX / 4 here, that means the total height or width
             // including scroll areas cannot exceed that number or unexpected
             // behavior will occur.
-            uint best_distance = uint.MAX;
-            uint best_distance_across = uint.MAX;
+            uint64 best_distance = uint64.MAX;
             window.do_recursive_children ((widget) => {
                 if (widget == this || !widget.can_focus) {
                     return null;
@@ -658,8 +665,6 @@ namespace Ev3devKit.Ui {
                 if (widget.border_bounds.y1 > border_bounds.y1 || widget.border_bounds.y2 < border_bounds.y2)
                     widget_distance_y = ((widget.border_bounds.y1 + widget.border_bounds.y2)
                         - (border_bounds.y1 + border_bounds.y2)).abs ();
-                uint distance;
-                uint distance_across;
                 switch (direction) {
                 case FocusDirection.UP:
                     widget_distance_y = (widget.border_bounds.y2 - border_bounds.y1).abs ();
@@ -690,19 +695,14 @@ namespace Ev3devKit.Ui {
                         widget_distance_x += uint.MAX / 2;
                     break;
                 }
-                if (direction == FocusDirection.UP || direction == FocusDirection.DOWN) {
-                    distance = widget_distance_y;
-                    distance_across = widget_distance_x;
-                } else {
-                    distance = widget_distance_x;
-                    distance_across = widget_distance_y;
-                }
-                if (distance < best_distance
-                    || (distance == best_distance && distance_across < best_distance_across))
-                {
+                uint64 distance;
+                if (direction == FocusDirection.UP || direction == FocusDirection.DOWN)
+                    distance = ((uint64)widget_distance_y << 32) + widget_distance_x;
+                else
+                    distance = ((uint64)widget_distance_x << 32) + widget_distance_y;
+                if (distance < best_distance) {
                     best = widget;
                     best_distance = distance;
-                    best_distance_across = distance_across;
                 }
                 return null;
             });

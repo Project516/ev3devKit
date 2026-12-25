@@ -23,6 +23,8 @@
 
 using Grx;
 
+[CCode (gir_namespace = "Ev3devKit", gir_version = "0.5")]
+[GIR (name = "")]
 namespace Ev3devKit.Ui {
     /**
      * Widget to display text.
@@ -211,6 +213,11 @@ namespace Ev3devKit.Ui {
                 break;
             case TextVAlign.BOTTOM:
                 y = content_bounds.y2;
+                break;
+            case TextVAlign.BASELINE:
+                // y is the baseline of the first line, so leave room for a
+                // capital letter above it
+                y = content_bounds.y1 + font.get_char_height ('H');
                 break;
             }
             foreach (var item in lines) {

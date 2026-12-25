@@ -2,15 +2,17 @@ Source: ev3devkit
 Section: embedded
 Priority: optional
 Maintainer: David Lechner <david@lechnology.com>
-Build-Depends: debhelper (>= 13),
+Build-Depends: debhelper-compat (= 13),
     cmake,
+    gir1.2-gobject-2.0-dev,
+    gir1.2-gudev-1.0-dev,
     gobject-introspection,
     libgirepository1.0-dev,
     libgrx-3.0-dev,
     libgudev-1.0-dev,
     netpbm,
-    valac (>= 0.24)
-Standards-Version: 4.5.0
+    valac (>= 0.56)
+Standards-Version: 4.7.2
 Homepage: https://www.ev3dev.org
 Vcs-Git: https://github.com/ev3dev/ev3devKit.git
 Vcs-Browser: https://github.com/ev3dev/ev3devKit
@@ -18,6 +20,7 @@ Vcs-Browser: https://github.com/ev3dev/ev3devKit
 Package: libev3devkit-0.5-0
 Section: libs
 Architecture: any
+Multi-Arch: same
 Depends: ${shlibs:Depends}, ${misc:Depends}, ev3devkit-data (= ${source:Version}),
     libgrx-3.0-${grx-so-version}-plugin-linuxfb
 Description: Programming toolkit for ev3dev
@@ -29,14 +32,14 @@ Description: Programming toolkit for ev3dev
 Package: gir1.2-ev3devkit-0.5
 Section: introspection
 Architecture: any
-Depends: ${misc:Depends}, gir1.2-glib-2.0, gir1.2-gudev-1.0,
-    libev3devkit-0.5-0 (= ${binary:Version}),
-    libgrx-3.0-${grx-so-version} (>= 3.1.1+ev3dev1)
+Multi-Arch: same
+Depends: ${gir:Depends}, ${misc:Depends}
 Description: Programming toolkit for ev3dev
  This package contains the GObject Introspection data for ev3devKit.
 
 Package: ev3devkit-data
 Architecture: all
+Multi-Arch: foreign
 Depends: ${misc:Depends}
 Description: Programming toolkit for ev3dev
  This package contains the architecture independent data for ev3devKit.
@@ -44,7 +47,14 @@ Description: Programming toolkit for ev3dev
 Package: libev3devkit-dev
 Architecture: any
 Section: libdevel
-Depends: ${misc:Depends}, gir1.2-ev3devkit-0.5 (= ${binary:Version}),
-         libev3devkit-0.5-0 (= ${binary:Version}), libgrx-3.0-dev
+Depends: ${misc:Depends}, libev3devkit-0.5-0 (= ${binary:Version}),
+         gir1.2-ev3devkit-0.5 (= ${binary:Version}), libgrx-3.0-dev
+Provides: ${gir:Provides}
 Description: Programming toolkit for ev3dev
  This package contains the development files for ev3devKit.
+
+Package: ev3devkit-demo
+Architecture: armel armhf
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Programming toolkit for ev3dev
+ This package includes several demo programs that use ev3devKit.
