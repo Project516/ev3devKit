@@ -23,6 +23,8 @@
 
 using Grx;
 
+[CCode (gir_namespace = "Ev3devKit", gir_version = "0.5")]
+[GIR (name = "")]
 namespace Ev3devKit.Ui {
     /**
      * Represents a screen that UI elements are displayed on.
@@ -238,12 +240,11 @@ namespace Ev3devKit.Ui {
             var was_top_window = window_stack.peek_head () == window;
             var index = window_stack.index (window);
             if (index >= 0) {
-                window_stack.pop_nth (index);
-                if (window.ref_count > 0) {
-                    window.screen = null;
-                    window.on_screen = false;
-                    window.closed ();
-                }
+                // this can be the last reference
+                var closed_window = window_stack.pop_nth (index);
+                closed_window.screen = null;
+                closed_window.on_screen = false;
+                closed_window.closed ();
                 if (was_top_window && !window_stack.is_empty ()) {
                     window_stack.peek_head ().shown ();
                 }

@@ -1,18 +1,35 @@
+ev3devkit (0.6.2+ev3dev1) trixie; urgency=medium
+
+  * Widget: move the focus to the nearest widget in the direction of the key.
+
+ -- Project516 <138796702+Project516@users.noreply.github.com>  Fri, 25 Dec 2026 19:14:05 +0000
+
 ev3devkit (0.6.2) trixie; urgency=medium
 
-  * Build the GObject introspection data again.
+  * Screen: fix memory error when closing a window that is not referenced
+    anywhere else.
+  * Add Multi-Arch fields, so that libev3devkit-dev can be installed for
+    cross-compiling.
 
- -- Project516 <138796702+Project516@users.noreply.github.com>  Thu, 24 Dec 2026 01:00:00 +0000
+ -- David Lechner <david@lechnology.com>  Fri, 25 Dec 2026 13:01:17 -0600
 
 ev3devkit (0.6.1) trixie; urgency=medium
 
-  * Widget: move the focus to the nearest widget in the direction of the key.
-    On the on-screen keyboard, up from some keys skipped the row of buttons
-    that select the character set.
-  * Container: do not release a removed widget twice. In current Vala,
-    List.remove () releases the element itself.
+  [ Project516 ]
+  * Fix build error caused by a wildcard in the CMake file.
+  * Container: fix crash when removing a widget.
 
- -- Project516 <138796702+Project516@users.noreply.github.com>  Tue, 22 Dec 2026 01:50:02 -0000
+  [ David Lechner ]
+  * Link to the math library.
+  * Fix compiler warnings.
+  * Remove Devices and Ui prefixes from the type names in the GObject
+    introspection data, for example Ev3devKit.UiLabel is now Ev3devKit.Label.
+  * Remove InputCapability.do_not_call_this_method().
+  * Widget: fix memory error when a widget set as next_focus_widget_* outlives
+    the widget it was set on, for example when closing InputDialog.
+  * Target Debian trixie: debhelper compat 13, Standards-Version 4.7.2.
+
+ -- David Lechner <david@lechnology.com>  Fri, 25 Dec 2026 11:54:15 -0600
 
 ev3devkit (0.6.0) bullseye; urgency=medium
   * Fix EV3 left/right LED names
